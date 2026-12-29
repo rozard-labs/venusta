@@ -127,18 +127,18 @@ jobs:
                   "issued sources: \"${project_task}\"" \
                   "" \
                   "**Procedure**" \
-                  "-[ ] Check upstream source change" \
-                  "-[ ] Check local source compability" \
-                  "-[ ] Adjust upstream change to local repository" \
-                  "-[ ] Compile release candidate package" \
-                  "-[ ] Testing release candidate package" \
-                  "-[ ] Upload package to distro repository" \
-                  "-[ ] Testing production package" \
+                  "- [ ] Check upstream source change" \
+                  "- [ ] Check local source compability" \
+                  "- [ ] Adjust upstream change to local repository" \
+                  "- [ ] Compile release candidate package" \
+                  "- [ ] Testing release candidate package" \
+                  "- [ ] Upload package to distro repository" \
+                  "- [ ] Testing production package" \
                   "" \
                   "**Parameter**" \
-                  "-[ ] Application running smoothly" \
-                  "-[ ] Zero dependencies error" \
-                  "-[ ] Zero Application error log" \
+                  "- [ ] Application running smoothly" \
+                  "- [ ] Zero dependencies error" \
+                  "- [ ] Zero Application error log" \
                   "" \
                   "" \
                   "Before recompiling, please check upstream source and repo local config." \
