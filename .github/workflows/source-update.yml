@@ -118,7 +118,7 @@ jobs:
 
                 issue_body=$(printf '%s\n' \
                   "**Description**" \
-                  "Hi ${package_name} package maintainer and contributor. Please your attention for ${package_name} package die upstream source have an update." \
+                  "Hi ${package_name} package maintainer and contributor. Please your attention for ${package_name} package due updating at upstream source." \
                   "" \
                   "| Parameter | Value |" \
                   "| :-------- | :---- |" \
