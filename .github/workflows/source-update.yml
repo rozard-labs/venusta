@@ -117,7 +117,8 @@ jobs:
                 )"
 
                 issue_body=$(printf '%s\n' \
-                  "Package ${package_name} need update and recompile" \
+                  "**Description**" \
+                  "Package ${package_name} Need Update and Recompile" \
                   "" \
                   "source version: \"${source_vers}\"" \
                   "remote version: \"${remote_vers}\"" \
@@ -125,8 +126,25 @@ jobs:
                   "locals sources: \"${GITHUB_REPOSITORY}/packers/${package_name}\"" \
                   "issued sources: \"${project_task}\"" \
                   "" \
+                  "**Procedure**" \
+                  "-[ ] Check upstream source change" \
+                  "-[ ] Check local source compability" \
+                  "-[ ] Adjust upstream change to local repository" \
+                  "-[ ] Compile release candidate package" \
+                  "-[ ] Testing release candidate package" \
+                  "-[ ] Upload package to distro repository" \
+                  "-[ ] Testing production package" \
+                  "" \
+                  "**Parameter**" \
+                  "-[ ] Application running smoothly" \
+                  "-[ ] Zero dependencies error" \
+                  "-[ ] Zero Application error log" \
+                  "" \
+                  "" \
                   "Before recompiling, please check upstream source and repo local config." \
-                  "Thanks"
+                  "" \
+                  "Regard"
+                  "${{ github.repository_owner }}"
                 )
 
                 printf '%s\n' "${issue_body}" | gh issue edit "${project_task}" --repo "${GITHUB_REPOSITORY}" --body-file -
