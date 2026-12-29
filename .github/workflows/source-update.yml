@@ -112,7 +112,7 @@ jobs:
 
                 project_task="$( gh issue create \
                   --repo "${GITHUB_REPOSITORY}" \
-                  --title "Update ${package_name}: ${source_vers} to ${remote_vers}" \
+                  --title "Update ${package_name} from ${source_vers} to ${remote_vers}" \
                   --body "creating issue"
                 )"
 
