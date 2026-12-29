@@ -109,12 +109,16 @@ jobs:
                 echo "---[1] create repo issue"
 
                 project_link="https://github.com/orgs/${{ github.repository_owner }}/projects/${PROJECTS}"
-                #gh issue create \
-                #  --repo "${GITHUB_REPOSITORY}" \
-                #  --title "Update ${package_name}: ${source_vers} to ${remote_vers}" \
-                #  --body "Package ${package_name} need to update. \n from Source version: ${src_ver}\nRemote version: ${rem_ver}\n Before recompiling, please check upstream source at :\n${remote_repo} \nwith repo local config at\n packers/${package_name}"
+                
+                project_task="$( gh issue create \
+                  --repo "${GITHUB_REPOSITORY}" \
+                  --title "Update ${package_name}: ${source_vers} to ${remote_vers}" \
+                  --body "Package ${package_name} need to update. \n from Source version: ${src_ver}\nRemote version: ${rem_ver}\n Before recompiling, please check upstream source at :\n${remote_repo} \nwith repo local config at\n packers/${package_name}"
+                )"
 
                 echo "${project_link}"
+                gh project item-add "${project_link}" --url "${project_task}"
+
                 echo "---[2] send notification"
               fi
 
