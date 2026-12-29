@@ -118,13 +118,13 @@ jobs:
 
                 issue_body=$(printf '%s\n' \
                   "Package ${package_name} need update and recompile" \
-                  "---" \
+                  "" \
                   "source version: \"${source_vers}\"" \
                   "remote version: \"${remote_vers}\"" \
                   "remote sources: \"${remote_repo}\"" \
                   "locals sources: \"${GITHUB_REPOSITORY}/packers/${package_name}\"" \
                   "issued sources: \"${project_task}\"" \
-                  "---" \
+                  "" \
                   "Before recompiling, please check upstream source and repo local config." \
                   "Thanks"
                 )
