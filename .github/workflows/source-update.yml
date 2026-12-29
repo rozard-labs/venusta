@@ -98,11 +98,11 @@ jobs:
                 continue;
               fi
 
-              #issue_stat=$(gh issue list \
-              #  --repo "${GITHUB_REPOSITORY}" \
-              #  --state open \
-              #  --search "in:title \"Update ${package_name}: ${source_vers} to ${remote_vers}\"" \
-              #  --json number --jq 'length')
+              issue_stat=$(gh issue list \
+                --repo "${GITHUB_REPOSITORY}" \
+                --state open \
+                --search "in:title \"Update ${package_name}: ${source_vers} to ${remote_vers}\"" \
+                --json number --jq 'length')
 
               if [[ "${issue_stat}" -eq 0 ]]; then
 
