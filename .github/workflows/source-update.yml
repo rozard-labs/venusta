@@ -19,7 +19,8 @@ jobs:
   package-version-update:
     runs-on: ubuntu-latest
     env:
-     GITUB_TOKEN: ${{ github.token }}
+     GITHUB_TOKEN: ${{ secrets.ORGZ_KEYS }}
+     PROJECT_UNIQ: 4
     steps:
         - name: 1. Checkout Repository Source
           uses: actions/checkout@v5
@@ -107,11 +108,13 @@ jobs:
 
                 echo "---[1] create repo issue"
 
+                project_link="https://github.com/orgs/${{ github.repository_owner }}/projects/${PROJECT_UNIQ}"
                 #gh issue create \
                 #  --repo "${GITHUB_REPOSITORY}" \
                 #  --title "Update ${package_name}: ${source_vers} to ${remote_vers}" \
                 #  --body "Package ${package_name} need to update. \n from Source version: ${src_ver}\nRemote version: ${rem_ver}\n Before recompiling, please check upstream source at :\n${remote_repo} \nwith repo local config at\n packers/${package_name}"
 
+                echo "${project_link}"
                 echo "---[2] send notification"
               fi
 
