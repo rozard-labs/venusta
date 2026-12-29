@@ -113,8 +113,22 @@ jobs:
                 project_task="$( gh issue create \
                   --repo "${GITHUB_REPOSITORY}" \
                   --title "Update ${package_name}: ${source_vers} to ${remote_vers}" \
-                  --body "Package ${package_name} need to update. \n from Source version: ${source_vers}\nRemote version: ${remote_vers}\n Before recompiling, please check upstream source at :\n${remote_repo} \nwith repo local config at\n packers/${package_name}"
+                  --body "creating issue"
+                          
                 )"
+
+                gh issue edit "$project_prep" --body-file - << EOF
+                  Package ${package_name} need update and recompile
+                  ---
+                  source version: "${source_vers}""
+                  remote version: "${remote_vers}""
+                  remote sources: "${remote_repo}"
+                  locals sources: "${GITHUB_REPOSITORY}/packers/${package_name}"
+                  issued sources: "${project_task}}"
+                  ---
+                  Before recompiling, please check upstream source and repo local config.
+                  Thanks
+                EOF
 
     
                 gh project item-add "${PROJECTS}" \
