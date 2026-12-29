@@ -1,0 +1,122 @@
+name: source-update
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Runs at 00:00 UTC every day
+    - cron: '33 * * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/source-update.yml'
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  package-version-update:
+    runs-on: ubuntu-latest
+    env:
+     GITUB_TOKEN: ${{ github.token }}
+    steps:
+        - name: 1. Checkout Repository Source
+          uses: actions/checkout@v5
+
+        - name: 2. Checkout Repository Kernel
+          run: |
+            set -euo pipefail
+            kernel_path="${GITHUB_WORKSPACE}/kernels"
+
+            if [[ ! -d "${kernel_path}" ]];then
+              exit 0
+            fi
+            tree "${kernel_path}"
+
+
+        - name: 3. Checkout Repository Packer
+          run: |
+            set -euo pipefail
+            shopt -s nullglob
+
+            packer_path="${GITHUB_WORKSPACE}/packers"
+
+            if [[ ! -d "${packer_path}" ]];then
+              exit 0
+            fi
+
+            echo "---------------------------------------------------------------------"
+            tree "${packer_path}"
+            echo "---------------------------------------------------------------------"
+            echo ""
+
+            for dir in "${packer_path}"/*/; do
+
+              package_dirs="${dir%/}"
+              package_name="$(basename "${package_dirs}")"
+              package_file="${package_dirs}/PKGBUILD"
+              package_stat=0
+
+              echo "---------------------------------------------------------------------"
+              echo "Name: ${package_name}"
+              echo "Path: (${package_dirs})"
+              echo "---------------------------------------------------------------------"
+
+              if [[ ! -f "${package_file}" ]]; then
+                echo "Skip: PKGBUILD not found at ${package_dirs}"
+                continue
+              fi
+
+              source_vers=$( (pkgver() { :; }; source "$package_file"; printf '%s' "${pkgver:-}") )
+              remote_repo=$( (url() { :; }; source "$package_file"; printf '%s' "${url:-}") )
+
+              remote_tags=$(
+                git ls-remote --tags --refs --sort=-v:refname "${remote_repo}.git" \
+                | awk -F'refs/tags/' 'NR==1 {print $2}'
+              )
+              
+              remote_vers="${remote_tags#v}"
+
+              echo "remote address : $remote_repo"
+              echo "source version : $source_vers" 
+              echo "remote version : $remote_vers"
+
+              if [[ "$source_vers" == "$remote_vers" ]]; then
+                echo "package status : Up to date"
+              elif [[ "$(printf '%s\n%s\n' "$source_vers" "$remote_vers" | sort -V | tail -n1)" == "$remote_vers" ]]; then
+                echo "package status : $source_vers -> $remote_vers"
+                package_stat=1
+              else
+                echo "package status : Up to date"
+              fi
+       
+              if [[ $package_stat != 1 ]];then
+                echo "---------------------------------------------------------------------"
+                echo ""
+                continue;
+              fi
+
+              #issue_stat=$(gh issue list \
+              #  --repo "${GITHUB_REPOSITORY}" \
+              #  --state open \
+              #  --search "in:title \"Update ${package_name}: ${source_vers} to ${remote_vers}\"" \
+              #  --json number --jq 'length')
+
+              if [[ "${issue_stat}" -eq 0 ]]; then
+
+                echo "---[1] create repo issue"
+
+                #gh issue create \
+                #  --repo "${GITHUB_REPOSITORY}" \
+                #  --title "Update ${package_name}: ${source_vers} to ${remote_vers}" \
+                #  --body "Package ${package_name} need to update. \n from Source version: ${src_ver}\nRemote version: ${rem_ver}\n Before recompiling, please check upstream source at :\n${remote_repo} \nwith repo local config at\n packers/${package_name}"
+
+                echo "---[2] send notification"
+              fi
+
+              echo "---------------------------------------------------------------------"
+              echo ""
+
+            done
+           
