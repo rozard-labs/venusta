@@ -118,7 +118,7 @@ jobs:
 
     
                 gh project item-add "${PROJECTS}" \
-                  -owner "$GITHUB_REPOSITORY_OWNER" \
+                  --owner "$GITHUB_REPOSITORY_OWNER" \
                   --url "${project_task}"
 
                 echo "---[2] send notification"
