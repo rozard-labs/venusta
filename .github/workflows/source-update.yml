@@ -121,7 +121,7 @@ jobs:
                   "Package ${package_name} Need Update and Recompile" \
                   "" \
                   "| Parameter | Value |" \
-                  "| :-------- | :---- | \
+                  "| :-------- | :---- |" \
                   "| Source version: | \"${source_vers}\" |" \
                   "| Remote version: | \"${remote_vers}\" |" \
                   "| Remote sources: | \"${remote_repo}\" |" \
