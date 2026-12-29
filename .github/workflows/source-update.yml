@@ -122,11 +122,11 @@ jobs:
                   "" \
                   "| Parameter | Value |" \
                   "| :-------- | :---- |" \
-                  "| Source version: | \"${source_vers}\" |" \
-                  "| Remote version: | \"${remote_vers}\" |" \
-                  "| Remote sources: | \"${remote_repo}\" |" \
-                  "| Locals sources: | \"${GITHUB_REPOSITORY}/packers/${package_name}\" |" \
-                  "| Issued sources: | \"${project_task}\" |" \
+                  "| Source version | ${source_vers} |" \
+                  "| Remote version | ${remote_vers} |" \
+                  "| Remote sources | ${remote_repo} |" \
+                  "| Locals sources | ${GITHUB_REPOSITORY}/packers/${package_name} |" \
+                  "| Issued sources | ${project_task} |" \
                   "" \
                   "**Procedure**" \
                   "- [ ] Check upstream source change" \
