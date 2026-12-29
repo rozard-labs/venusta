@@ -143,10 +143,11 @@ jobs:
                   "- [ ] Zero Application error log" \
                   "" \
                   "" \
+                  "**Notes**" \
                   "Before recompiling, please check upstream source and repo local config." \
                   "" \
                   "Regard" \
-                  "${{ github.repository_owner }}" \
+                  "**${{ github.repository_owner }}**" \
                 )
 
                 printf '%s\n' "${issue_body}" | gh issue edit "${project_task}" --repo "${GITHUB_REPOSITORY}" --body-file -
