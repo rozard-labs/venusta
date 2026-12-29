@@ -116,8 +116,10 @@ jobs:
                   --body "Package ${package_name} need to update. \n from Source version: ${source_vers}\nRemote version: ${remote_vers}\n Before recompiling, please check upstream source at :\n${remote_repo} \nwith repo local config at\n packers/${package_name}"
                 )"
 
-                echo "${project_link}"
-                gh project item-add "${project_link}" --url "${project_task}"
+    
+                gh project item-add "${PROJECTS}" \
+                  -owner "$GITHUB_REPOSITORY_OWNER" \
+                  --url "${project_task}"
 
                 echo "---[2] send notification"
               fi
