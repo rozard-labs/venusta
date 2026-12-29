@@ -19,7 +19,7 @@ jobs:
   package-version-update:
     runs-on: ubuntu-latest
     env:
-     GH_TOKEN: ${{ secrets.ORGZ_KEYS }}
+     GH_TOKEN: ${{ secrets.ORGZ_TOKEN }}
      PROJECTS: 4
     steps:
         - name: 1. Checkout Repository Source
