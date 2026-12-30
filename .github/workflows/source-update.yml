@@ -69,7 +69,7 @@ jobs:
                 continue
               fi
 
-              source_apps=$( (pkgname() { :; }; source "$package_file"; printf '%s' "${pkgname:-}") )
+              source_apps=$(bash -c 'source .$package_file && echo "${pkgname[@]}"')
               source_vers=$( (pkgver() { :; }; source "$package_file"; printf '%s' "${pkgver:-}") )
               remote_repo=$( (url() { :; }; source "$package_file"; printf '%s' "${url:-}") )
               
