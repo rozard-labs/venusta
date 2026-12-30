@@ -54,58 +54,57 @@ jobs:
 
             for dir in "${packer_path}"/*/; do
 
+              package_stats=0
               package_dirs="${dir%/}"
               package_name="$(basename "${package_dirs}")"
               package_file="${package_dirs}/PKGBUILD"
-              package_stat=0
-
-              echo "---------------------------------------------------------------------"
-              echo "Name: ${package_name}"
-              echo "Path: (${package_dirs})"
-              echo "---------------------------------------------------------------------"
+              sources_apps=$(bash -c 'source "$1" && echo "${pkgname[@]}"' _ "$package_file")
+              remotes_repo=$( (url() { :; }; source "$package_file"; printf '%s' "${url:-}") )
+              sources_vers=$( (pkgver() { :; }; source "$package_file"; printf '%s' "${pkgver:-}") )
 
               if [[ ! -f "${package_file}" ]]; then
                 echo "Skip: PKGBUILD not found at ${package_dirs}"
                 continue
               fi
 
-              source_apps=$(bash -c 'source "$1" && echo "${pkgname[@]}"' _ "$package_file")
-              source_vers=$( (pkgver() { :; }; source "$package_file"; printf '%s' "${pkgver:-}") )
-              remote_repo=$( (url() { :; }; source "$package_file"; printf '%s' "${url:-}") )
-
-              # Ambil seluruh elemen array pkgname ke dalam array source_apps
-              if [[ -z $source_apps ]];then
+              # Ambil seluruh elemen array pkgname ke dalam array sources_apps
+              if [[ -z $sources_apps ]];then
                 echo "Skip: PKGBUILD not contains pkgname"
                 continue
               fi
+
               
-              for pkg in ${source_apps[@]+"${source_apps[@]}"}; do
+              for pkg in ${sources_apps[@]+"${sources_apps[@]}"}; do
+                  echo "---------------------------------------------------------------------"
+                  echo "Apps: ${pkg}"
+                  echo "Path: (${package_dirs})"
+                  echo "---------------------------------------------------------------------"
                   echo "Memproses paket: $pkg"
               done
               
               continue;
 
               remote_tags=$(
-                git ls-remote --tags --refs --sort=-v:refname "${remote_repo}.git" \
+                git ls-remote --tags --refs --sort=-v:refname "${remotes_repo}.git" \
                 | awk -F'refs/tags/' 'NR==1 {print $2}'
               )
               
-              remote_vers="${remote_tags#v}"
+              remotes_vers="${remote_tags#v}"
 
-              echo "remote address : $remote_repo"
-              echo "source version : $source_vers" 
-              echo "remote version : $remote_vers"
+              echo "remote address : $remotes_repo"
+              echo "source version : $sources_vers" 
+              echo "remote version : $remotes_vers"
 
-              if [[ "$source_vers" == "$remote_vers" ]]; then
+              if [[ "$sources_vers" == "$remotes_vers" ]]; then
                 echo "package status : Up to date"
-              elif [[ "$(printf '%s\n%s\n' "$source_vers" "$remote_vers" | sort -V | tail -n1)" == "$remote_vers" ]]; then
-                echo "package status : $source_vers -> $remote_vers"
-                package_stat=1
+              elif [[ "$(printf '%s\n%s\n' "$sources_vers" "$remotes_vers" | sort -V | tail -n1)" == "$remotes_vers" ]]; then
+                echo "package status : $sources_vers -> $remotes_vers"
+                package_stats=1
               else
                 echo "package status : Up to date"
               fi
        
-              if [[ $package_stat != 1 ]];then
+              if [[ $package_stats != 1 ]];then
                 echo "---------------------------------------------------------------------"
                 echo ""
                 continue;
