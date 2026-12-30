@@ -58,9 +58,11 @@ jobs:
               package_dirs="${dir%/}"
               package_name="$(basename "${package_dirs}")"
               package_file="${package_dirs}/PKGBUILD"
-              sources_apps=$(bash -c 'source "$1" && echo "${pkgname[@]}"' _ "$package_file")
               remotes_repo=$( (url() { :; }; source "$package_file"; printf '%s' "${url:-}") )
               sources_vers=$( (pkgver() { :; }; source "$package_file"; printf '%s' "${pkgver:-}") )
+
+              mapfile -t sources_apps < <(bash -c 'source "$1" && printf "%s\n" "${pkgname[@]}"' _ "$package_file")
+
 
               if [[ ! -f "${package_file}" ]]; then
                 echo "Skip: PKGBUILD not found at ${package_dirs}"
