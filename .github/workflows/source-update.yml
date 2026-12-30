@@ -74,11 +74,15 @@ jobs:
               remote_repo=$( (url() { :; }; source "$package_file"; printf '%s' "${url:-}") )
 
               # Ambil seluruh elemen array pkgname ke dalam array source_apps
-              mapfile -t source_apps < <(bash -c 'source "$1" && printf "%s\n" "${pkgname[@]}"
+              if [[ -z $source_apps ]];then
+                echo "Skip: PKGBUILD not contains pkgname"
+                continue
+              fi
               
-              count=${#source_apps[@]}
-              echo $count;
-
+              for pkg in ${source_apps[@]+"${source_apps[@]}"}; do
+                  echo "Memproses paket: $pkg"
+              done
+              
               continue;
 
               remote_tags=$(
