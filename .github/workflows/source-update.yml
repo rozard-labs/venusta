@@ -72,6 +72,9 @@ jobs:
               source_apps=$(bash -c 'source "$1" && echo "${pkgname[@]}"' _ "$package_file")
               source_vers=$( (pkgver() { :; }; source "$package_file"; printf '%s' "${pkgver:-}") )
               remote_repo=$( (url() { :; }; source "$package_file"; printf '%s' "${url:-}") )
+
+              # Ambil seluruh elemen array pkgname ke dalam array source_apps
+              mapfile -t source_apps < <(bash -c 'source "$1" && printf "%s\n" "${pkgname[@]}"
               
               count=${#source_apps[@]}
               echo $count;
