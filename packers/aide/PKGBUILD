@@ -1,6 +1,6 @@
 # Maintainer: Al Muhdil Karim <null@yuros.org>
 
-pkgname="aide"
+pkgname=( aide )
 pkgver=0.19.5
 pkgrel=1
 options=('!debug')

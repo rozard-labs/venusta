@@ -69,8 +69,14 @@ jobs:
                 continue
               fi
 
+              source_apps=$( (pkgname() { :; }; source "$package_file"; printf '%s' "${pkgname:-}") )
               source_vers=$( (pkgver() { :; }; source "$package_file"; printf '%s' "${pkgver:-}") )
               remote_repo=$( (url() { :; }; source "$package_file"; printf '%s' "${url:-}") )
+              
+              counts_apps=${#source_apps[@]}
+              echo ${counts_apps};
+
+              continue;
 
               remote_tags=$(
                 git ls-remote --tags --refs --sort=-v:refname "${remote_repo}.git" \
