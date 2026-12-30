@@ -73,7 +73,8 @@ jobs:
               source_vers=$( (pkgver() { :; }; source "$package_file"; printf '%s' "${pkgver:-}") )
               remote_repo=$( (url() { :; }; source "$package_file"; printf '%s' "${url:-}") )
               
-              echo ${source_apps};
+              count=${#source_apps[@]}
+              echo $count;
 
               continue;
 
